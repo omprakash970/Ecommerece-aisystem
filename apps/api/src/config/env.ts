@@ -6,11 +6,19 @@ const envSchema = z.object({
         .enum(["development", "production", "test"])
         .default("development"),
 
-    PORT: z.coerce.number().int().min(1).max(65535).default(5000),
+    PORT: z.coerce.number()
+        .int()
+        .min(1)
+        .max(65535)
+        .default(5000),
 
     FRONTEND_URL: z.string().url(),
 
-    ADMIN_URL: z.string().url()
+    ADMIN_URL: z.string().url(),
+
+    DATABASE_URL: z.string().min(1),
+
+    DIRECT_URL: z.string().min(1)
 });
 
 const result = envSchema.safeParse(process.env);

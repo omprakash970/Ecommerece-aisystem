@@ -2,8 +2,10 @@ import express from "express";
 import cors from "cors";
 import helmet from "helmet";
 import morgan from "morgan";
+import { prisma } from "./config/db.js";
 
 import { env } from "./config/env.js";
+import { success } from "zod";
 
 const app = express();
 
@@ -54,6 +56,26 @@ app.get("/api/v1/health", (req, res) => {
         timestamp: new Date().toISOString()
     });
 });
+app.get("/api/v1/ready", async(req, res)=>{
+    try{
+        await prisma.$queryRaw`SELECT 1`;
+        res.status(200).json({
+            success: true,
+            status: "ready",
+            database: "connected ",
+        });
+    }catch(error){
+        console.error("Database connection error:", error);
+        res.status(503).json({
+            success: false,
+            status: "not ready",
+            database: "disconnected",
+            
+        })
+    }
+})
+
+
 
 // Handle unknown routes
 app.use((req, res) => {
