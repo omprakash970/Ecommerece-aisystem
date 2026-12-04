@@ -15,9 +15,7 @@ import authRoutes from "./modules/auth/auth.routes.js";
 import businessRoutes from
     "./modules/businesses/business.routes.js";
 
-import {
-    errorHandler
-} from "./middleware/error.middleware.js";
+import {errorHandler} from "./middleware/error.middleware.js";
 
 const app = express();
 
@@ -39,11 +37,7 @@ app.use(express.urlencoded({ extended: true }));
 
 // Logging
 app.use(
-    morgan(
-        env.NODE_ENV === "development"
-            ? "dev"
-            : "combined"
-    )
+    morgan(  env.NODE_ENV === "development"?"dev":"combined"   )
 );
 
 // Clerk authentication
