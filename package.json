@@ -10,7 +10,8 @@
   "scripts": {
     "dev:api": "npm run dev --workspace=@commerce-ai/api",
     "build:api": "npm run build --workspace=@commerce-ai/api",
-    "typecheck:api": "npm run typecheck --workspace=@commerce-ai/api"
+    "typecheck:api": "npm run typecheck --workspace=@commerce-ai/api",
+    "dev:admin": "npm run dev --workspace=apps/admin -- --port 3001"
   },
   "license": "UNLICENSED"
 }

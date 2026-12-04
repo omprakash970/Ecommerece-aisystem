@@ -28,7 +28,8 @@ model Business {
   phone       String?
   status      BusinessStatus @default(ACTIVE)
 
-  members BusinessMember[]
+  members    BusinessMember[]
+  categories Category[]
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -61,4 +62,24 @@ model BusinessMember {
 
   @@unique([businessId, userId])
   @@index([userId])
+}
+
+model Category {
+  id          String  @id @default(uuid())
+  businessId  String
+  name        String
+  slug        String
+  description String?
+  imageUrl    String?
+  isActive    Boolean @default(true)
+  sortOrder   Int     @default(0)
+
+  business Business @relation(fields: [businessId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([businessId, slug])
+  @@index([businessId])
+  @@index([businessId, isActive])
 }
